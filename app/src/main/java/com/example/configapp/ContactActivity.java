@@ -53,14 +53,13 @@ public class ContactActivity extends AppCompatActivity {
         refreshList();
 
         buttonAdd.setOnClickListener(v -> addContact());
-       // click contact to place a call
+
         listContacts.setOnItemClickListener((parent, view, position, id) -> {
             Intent dial = new Intent(Intent.ACTION_DIAL);
             dial.setData(Uri.parse("tel:" + contacts.get(position)[1]));
             startActivity(dial);
         });
 
-        // delete contact
         listContacts.setOnItemLongClickListener((parent, view, position, id) -> {
             new AlertDialog.Builder(this)
                     .setTitle("Delete contact")

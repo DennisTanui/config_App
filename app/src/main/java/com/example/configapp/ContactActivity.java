@@ -1,4 +1,4 @@
-package com.example.configapp; // <-- change to your own package name
+package com.example.configapp;
 
 import android.content.Context;
 import android.content.Intent;
@@ -31,7 +31,7 @@ public class ContactActivity extends AppCompatActivity {
     private ListView listContacts;
     private TextView textEmpty;
 
-    private final List<String[]> contacts = new ArrayList<>(); // each item: {name, phone}
+    private final List<String[]> contacts = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private final List<String> displayList = new ArrayList<>();
 
@@ -53,15 +53,14 @@ public class ContactActivity extends AppCompatActivity {
         refreshList();
 
         buttonAdd.setOnClickListener(v -> addContact());
-
-        // Tap a contact -> open the dialer with the number ready to call
+       // click contact to place a call
         listContacts.setOnItemClickListener((parent, view, position, id) -> {
             Intent dial = new Intent(Intent.ACTION_DIAL);
             dial.setData(Uri.parse("tel:" + contacts.get(position)[1]));
             startActivity(dial);
         });
 
-        // Long-press a contact -> delete it
+        // delete contact
         listContacts.setOnItemLongClickListener((parent, view, position, id) -> {
             new AlertDialog.Builder(this)
                     .setTitle("Delete contact")
@@ -104,7 +103,6 @@ public class ContactActivity extends AppCompatActivity {
         textEmpty.setVisibility(contacts.isEmpty() ? TextView.VISIBLE : TextView.GONE);
     }
 
-    // ---------- Storage (SharedPreferences as JSON) ----------
     private void saveContacts() {
         JSONArray array = new JSONArray();
         try {

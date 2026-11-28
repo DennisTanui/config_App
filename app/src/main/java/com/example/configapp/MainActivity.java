@@ -1,4 +1,4 @@
-package com.example.configapp; // <-- change to your own package name
+package com.example.configapp;
 
 import android.Manifest;
 import android.content.Intent;
@@ -7,8 +7,10 @@ import android.location.Location;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -16,12 +18,18 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final int LOCATION_PERMISSION_CODE = 100;
+    private final ArrayList<String> settings = new ArrayList<>(
+            Arrays.asList("Notifications", "privacy","Brightness", "Language", "Updates"));
 
-    // Emergency contacts (UK numbers - change for your country)
+    private View settingsPanel;
     private final String[] emergencyNames = {
             "Ambulance", "Police", "Fire Brigade", "NHS Non-Emergency (111)"
     };
@@ -29,9 +37,16 @@ public class MainActivity extends AppCompatActivity {
             "999", "999", "999", "111"
     };
 
-    // Service / activity list
+    private final ArrayList<String> serviceItems = new ArrayList<>(
+            Arrays.asList("Appointment", "medication","Pharmacy", "Doctor visit", "Transport", "Meal"));
+    private final ArrayList<String> taskItems = new ArrayList<>();
+
+    private RecyclerView rvService, rvTask;
+    private TextView tvEmpty;
+    private ActivityAdapter taskAdapter;
+
     private final String[] services = {
-            "Appointment", "Medication", "Doctor Visit", "Pharmacy", "Transport", "Meal Support"
+            "Appointment", "Medication", "Doctor Visit", "Pharmacy", "Transport", "Meal"
     };
 
     @Override
@@ -45,16 +60,48 @@ public class MainActivity extends AppCompatActivity {
         Button buttonFindServices = findViewById(R.id.buttonFindServices);
         Button buttonLocation = findViewById(R.id.buttonLocation);
         Button buttonContact = findViewById(R.id.buttonContact);
+        Button buttonTasks = findViewById(R.id.buttonTasks);
+        Button buttonSettings = findViewById(R.id.buttonSettings);
+
+        tvEmpty = findViewById(R.id.tvEmpty);
 
         buttonSOS.setOnClickListener(v -> showEmergencyContacts());
-        buttonFindServices.setOnClickListener(v -> showServicesList());
-
+        buttonFindServices.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, FindServicesActivity.class)));
+        buttonTasks.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, TaskActivity.class)));
+        buttonSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         buttonLocation.setOnClickListener(v -> openGoogleMaps());
         buttonContact.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ContactActivity.class)));
     }
 
-    // ---------------- SOS: emergency contacts ----------------
+    private void addTask(String name) {
+        if (!taskItems.contains(name)) {          // avoid duplicates
+            taskItems.add(name);
+            taskAdapter.notifyItemInserted(taskItems.size() - 1);
+            updateEmptyText(rvTask.getVisibility() == View.VISIBLE);
+        }
+    }
+
+    private void removeTask(String name) {
+        int index = taskItems.indexOf(name);
+        if (index != -1) {
+            taskItems.remove(index);
+            taskAdapter.notifyItemRemoved(index);
+            updateEmptyText(rvTask.getVisibility() == View.VISIBLE);
+        }
+    }
+
+    private void updateEmptyText(boolean taskOpen) {
+        tvEmpty.setVisibility(taskOpen && taskItems.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void toggle(View view) {
+        view.setVisibility(view.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+    }
+
     private void showEmergencyContacts() {
         new AlertDialog.Builder(this)
                 .setTitle("Emergency Support")
@@ -68,26 +115,12 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    // ---------------- Find Services: list of activities ----------------
-    private void showServicesList() {
-        new AlertDialog.Builder(this)
-                .setTitle("Find Services")
-                .setItems(services, (dialog, which) -> {
-                    // Replace this Toast with startActivity(...) to open a real screen
-                    Toast.makeText(this, services[which] + " selected", Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton("Close", null)
-                .show();
-    }
-
-    // ---------------- Location: show map ----------------
     private void openGoogleMaps() {
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://maps.google.com/"));
         intent.setPackage("com.google.android.apps.maps"); // force the Google Maps app
         try {
             startActivity(intent);
         } catch (Exception e) {
-            // open google Maps in a browser because it is not installed
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://maps.google.com/")));
         }
     }
@@ -110,7 +143,6 @@ public class MainActivity extends AppCompatActivity {
             mapUri = Uri.parse("geo:" + best.getLatitude() + "," + best.getLongitude()
                     + "?q=" + best.getLatitude() + "," + best.getLongitude() + "(You are here)");
         } else {
-            // No location yet (common on emulator) - show nearby hospitals instead
             mapUri = Uri.parse("geo:0,0?q=hospitals near me");
             Toast.makeText(this, "Location unavailable, showing nearby hospitals",
                     Toast.LENGTH_SHORT).show();
@@ -120,9 +152,8 @@ public class MainActivity extends AppCompatActivity {
         try {
             startActivity(mapIntent);
         } catch (Exception e) {
-            // No maps app installed - open in the browser
             Intent web = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.google.com/maps/search/?api=1&query=hospitals+near+me"));
+                    Uri.parse("https://www.google.com/maps/search/"));
             startActivity(web);
         }
     }

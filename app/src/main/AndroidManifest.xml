@@ -31,6 +31,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".FindServicesActivity" />
+        <activity android:name=".TaskActivity" />
+        <activity android:name=".SettingsActivity" />
     </application>
 
 </manifest>

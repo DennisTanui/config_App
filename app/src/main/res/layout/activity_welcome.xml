@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cg_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".WelcomeActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <!-- Logo circle (decorative, so screen readers skip it) -->
+        <TextView
+            android:id="@+id/tvLogo"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_logo_circle"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:text="CG"
+            android:textColor="@color/cg_on_primary"
+            android:textSize="44sp"
+            android:textStyle="bold" />
+
+        <!-- App name -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="ConfiGo"
+            android:textColor="@color/cg_text"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+
+        <!-- Tagline -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="Confidence in every step"
+            android:textColor="@color/cg_text_secondary"
+            android:textSize="22sp" />
+
+        <!-- Short description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:text="Your everyday helper, and your safety net when you need it most."
+            android:textColor="@color/cg_text"
+            android:textSize="20sp" />
+
+        <!-- Get started button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGetStarted"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="48dp"
+            android:contentDescription="Get started. Opens the home screen."
+            android:fontFamily="sans-serif-medium"
+            android:text="Get started"
+            android:textAllCaps="false"
+            android:textColor="@color/cg_on_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/cg_primary"
+            app:cornerRadius="20dp" />
+
+    </LinearLayout>
+</ScrollView>

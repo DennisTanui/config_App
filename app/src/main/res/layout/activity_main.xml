@@ -16,13 +16,12 @@
         android:layout_marginTop="60dp"
         android:backgroundTint="#2196F3"
         android:text="SOS"
-        android:textColor="#FFFFFF"
-        android:textSize="50sp"
-        app:cornerRadius="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="#FF0000"
+        android:textSize="30sp"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
+        app:layout_constraintEnd_toEndOf="parent" />
+    
     <Button
         android:id="@+id/buttonFindServices"
         android:layout_width="0dp"

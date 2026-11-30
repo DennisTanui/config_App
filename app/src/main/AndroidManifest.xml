@@ -23,7 +23,6 @@
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".ContactActivity"
             android:exported="false"

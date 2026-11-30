@@ -2,6 +2,7 @@ package com.example.configapp;
 
 import android.Manifest;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
@@ -61,7 +62,6 @@ public class MainActivity extends AppCompatActivity {
         buttonContact.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ContactActivity.class)));
     }
-
     //Method that handles the emergency services
     private void showEmergencyContacts() {
         new AlertDialog.Builder(this)

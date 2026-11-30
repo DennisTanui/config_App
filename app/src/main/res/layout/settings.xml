@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#000000"
+        app:cornerRadius="0dp"
+        android:textSize="50sp"
+        android:text="Settings" />
+
+    <LinearLayout
+        android:id="@+id/settingsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FFFF00"
+            app:cornerRadius="0dp"
+            android:textSize="50sp"
+            android:text="Notifications" />
+
+        <Button
+            android:id="@+id/btnPrivacy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FF0000"
+            app:cornerRadius="0dp"
+            android:textSize="50sp"
+            android:text="Privacy" />
+
+        <Button
+            android:id="@+id/btnBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#008000"
+            app:cornerRadius="0dp"
+            android:textSize="50sp"
+            android:text="Brightness" />
+
+        <Button
+            android:id="@+id/btnLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#009688"
+            app:cornerRadius="0dp"
+            android:textSize="50sp"
+            android:text="Language" />
+
+        <Button
+            android:id="@+id/btnUpdates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FFA500"
+            app:cornerRadius="0dp"
+            android:textSize="50sp"
+            android:text="Updates" />
+    </LinearLayout>
+</LinearLayout>
+

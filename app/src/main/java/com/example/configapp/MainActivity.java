@@ -1,14 +1,17 @@
-package com.example.configapp; // <-- change to your own package name
+package com.example.configapp;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -16,22 +19,20 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final int LOCATION_PERMISSION_CODE = 100;
-
-    // Emergency contacts (UK numbers - change for your country)
+    //Stores an array of emergency services
     private final String[] emergencyNames = {
             "Ambulance", "Police", "Fire Brigade", "NHS Non-Emergency (111)"
     };
+    //Stores an array of emergency numbers for the emergency services
     private final String[] emergencyNumbers = {
             "999", "999", "999", "111"
-    };
-
-    // Service / activity list
-    private final String[] services = {
-            "Appointment", "Medication", "Doctor Visit", "Pharmacy", "Transport", "Meal Support"
     };
 
     @Override
@@ -40,103 +41,54 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        // IDs must match the ones in activity_main.xml
+        //The buttons found on the home screen, found using IDs from activity_main.xml
         Button buttonSOS = findViewById(R.id.buttonSOS);
         Button buttonFindServices = findViewById(R.id.buttonFindServices);
         Button buttonLocation = findViewById(R.id.buttonLocation);
         Button buttonContact = findViewById(R.id.buttonContact);
+        Button buttonTasks = findViewById(R.id.buttonTasks);
+        Button buttonSettings = findViewById(R.id.buttonSettings);
 
+        //Takes the user to the other activities upon clicking a button
         buttonSOS.setOnClickListener(v -> showEmergencyContacts());
-        buttonFindServices.setOnClickListener(v -> showServicesList());
-
+        buttonFindServices.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, FindServicesActivity.class)));
+        buttonTasks.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, TaskActivity.class)));
+        buttonSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         buttonLocation.setOnClickListener(v -> openGoogleMaps());
         buttonContact.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ContactActivity.class)));
     }
 
-    // ---------------- SOS: emergency contacts ----------------
+    //Method that handles the emergency services
     private void showEmergencyContacts() {
         new AlertDialog.Builder(this)
+                //Makes the title of the pop-up box 'Emergency Support'
                 .setTitle("Emergency Support")
+                //Uses the emergency names array to show the different options
+                //Action dial sends the user to the call screen with the emergency service number
+                //already typed in for them
                 .setItems(emergencyNames, (dialog, which) -> {
-                    // ACTION_DIAL opens the dialer with the number filled in (no permission needed)
                     Intent dial = new Intent(Intent.ACTION_DIAL);
                     dial.setData(Uri.parse("tel:" + emergencyNumbers[which]));
                     startActivity(dial);
                 })
+                //Pressing cancel closes the pop-up box, no emergency to be had :(
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
-    // ---------------- Find Services: list of activities ----------------
-    private void showServicesList() {
-        new AlertDialog.Builder(this)
-                .setTitle("Find Services")
-                .setItems(services, (dialog, which) -> {
-                    // Replace this Toast with startActivity(...) to open a real screen
-                    Toast.makeText(this, services[which] + " selected", Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton("Close", null)
-                .show();
-    }
-
-    // ---------------- Location: show map ----------------
+    //Pressing location sends the user to Google Maps
     private void openGoogleMaps() {
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://maps.google.com/"));
-        intent.setPackage("com.google.android.apps.maps"); // force the Google Maps app
+        //Tries to open Google Maps, if not the user will see a message telling them Google Maps
+        //has failed to open, ActivityNotFoundException looks specifically for this issue
         try {
             startActivity(intent);
-        } catch (Exception e) {
-            // open google Maps in a browser because it is not installed
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://maps.google.com/")));
-        }
-    }
-
-    private void showCurrentLocationOnMap() {
-        Uri mapUri;
-        Location best = null;
-
-        try {
-            LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
-            for (String provider : lm.getProviders(true)) {
-                Location l = lm.getLastKnownLocation(provider);
-                if (l != null && (best == null || l.getAccuracy() < best.getAccuracy())) {
-                    best = l;
-                }
-            }
-        } catch (SecurityException ignored) { }
-
-        if (best != null) {
-            mapUri = Uri.parse("geo:" + best.getLatitude() + "," + best.getLongitude()
-                    + "?q=" + best.getLatitude() + "," + best.getLongitude() + "(You are here)");
-        } else {
-            // No location yet (common on emulator) - show nearby hospitals instead
-            mapUri = Uri.parse("geo:0,0?q=hospitals near me");
-            Toast.makeText(this, "Location unavailable, showing nearby hospitals",
-                    Toast.LENGTH_SHORT).show();
-        }
-
-        Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapUri);
-        try {
-            startActivity(mapIntent);
-        } catch (Exception e) {
-            // No maps app installed - open in the browser
-            Intent web = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.google.com/maps/search/?api=1&query=hospitals+near+me"));
-            startActivity(web);
-        }
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == LOCATION_PERMISSION_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                showCurrentLocationOnMap();
-            } else {
-                Toast.makeText(this, "Location permission denied", Toast.LENGTH_SHORT).show();
-            }
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Google Maps failed to open...", Toast.LENGTH_SHORT).show();
         }
     }
 }

@@ -1,4 +1,4 @@
-package com.example.configapp; // <-- change to your own package name
+package com.example.configapp;
 
 import android.content.Context;
 import android.content.Intent;
@@ -28,10 +28,9 @@ public class ContactActivity extends AppCompatActivity {
     private static final String KEY = "contacts";
 
     private EditText editName, editPhone;
-    private ListView listContacts;
     private TextView textEmpty;
 
-    private final List<String[]> contacts = new ArrayList<>(); // each item: {name, phone}
+    private final List<String[]> contacts = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private final List<String> displayList = new ArrayList<>();
 
@@ -40,12 +39,15 @@ public class ContactActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_contact);
 
+
         editName = findViewById(R.id.editName);
         editPhone = findViewById(R.id.editPhone);
         Button buttonAdd = findViewById(R.id.buttonAddContact);
-        listContacts = findViewById(R.id.listContacts);
+        ListView listContacts = findViewById(R.id.listContacts);
         textEmpty = findViewById(R.id.textEmpty);
 
+        //Creates an adapter using ArrayAdapter, it converts the data into view items for the UI
+        //The data is linked to the ArrayAdapter
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, displayList);
         listContacts.setAdapter(adapter);
 
@@ -54,30 +56,24 @@ public class ContactActivity extends AppCompatActivity {
 
         buttonAdd.setOnClickListener(v -> addContact());
 
-        // Tap a contact -> open the dialer with the number ready to call
+        //Clicking on a contact sends the user to the calling app
         listContacts.setOnItemClickListener((parent, view, position, id) -> {
             Intent dial = new Intent(Intent.ACTION_DIAL);
             dial.setData(Uri.parse("tel:" + contacts.get(position)[1]));
             startActivity(dial);
         });
 
-        // Long-press a contact -> delete it
+        //Holding on a contact prompts the user to delete the contact
         listContacts.setOnItemLongClickListener((parent, view, position, id) -> {
-            new AlertDialog.Builder(this)
-                    .setTitle("Delete contact")
-                    .setMessage("Delete " + contacts.get(position)[0] + "?")
-                    .setPositiveButton("Delete", (d, w) -> {
-                        contacts.remove(position);
-                        saveContacts();
-                        refreshList();
-                    })
-                    .setNegativeButton("Cancel", null)
-                    .show();
+            deleteContact(position);
             return true;
         });
     }
 
+    //A function to add a new contact, at the top of the screen
     private void addContact() {
+        //The input types are specified in activity_contact.xml to specify the user's expected
+        //input type
         String name = editName.getText().toString().trim();
         String phone = editPhone.getText().toString().trim();
 
@@ -95,43 +91,67 @@ public class ContactActivity extends AppCompatActivity {
         Toast.makeText(this, "Contact saved", Toast.LENGTH_SHORT).show();
     }
 
+    //Updates the contacts when the data changes to show to the user
     private void refreshList() {
         displayList.clear();
-        for (String[] c : contacts) {
-            displayList.add(c[0] + "\n" + c[1]);
+        //A for loop that iterates through the contacts list and shows each contact to the user
+        for (String[] contact : contacts) {
+            displayList.add(contact[0] + "\n" + contact[1]);
         }
         adapter.notifyDataSetChanged();
         textEmpty.setVisibility(contacts.isEmpty() ? TextView.VISIBLE : TextView.GONE);
     }
 
-    // ---------- Storage (SharedPreferences as JSON) ----------
     private void saveContacts() {
         JSONArray array = new JSONArray();
+        //Saves the contact's name and phone number to a JSON array
         try {
-            for (String[] c : contacts) {
+            for (String[] contact : contacts) {
                 JSONObject obj = new JSONObject();
-                obj.put("name", c[0]);
-                obj.put("phone", c[1]);
+                obj.put("name", contact[0]);
+                obj.put("phone", contact[1]);
                 array.put(obj);
             }
+            //Moved this into the try block so it only runs if try is successful
+            //Shared Preferences stores and retrieves data in device storage in key/value pairs
+            getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit().putString(KEY, array.toString()).apply();
+        //Looks for errors when building JSON array and shows the error log in the console
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY, array.toString()).apply();
     }
 
     private void loadContacts() {
         contacts.clear();
+        //Retrieves a string from the contact preferences
         String json = getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "[]");
         try {
+            //The data formats the retrieved string to a JSON array
             JSONArray array = new JSONArray(json);
+            //The for loop iterates through all of the contacts and retrieves each contact
+            //including their name and phone number
             for (int i = 0; i < array.length(); i++) {
                 JSONObject obj = array.getJSONObject(i);
                 contacts.add(new String[]{obj.getString("name"), obj.getString("phone")});
             }
+            //If there is an error parsing the JSON array / object an error log is shown in the console
         } catch (JSONException e) {
             e.printStackTrace();
         }
+    }
+    //Moved this out of the listener into its own method for modularity and reusability
+    //Holding the contact will prompt the user to cancel the delete action or to delete the contact
+    private void deleteContact(int position) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete contact")
+                .setMessage("Delete " + contacts.get(position)[0] + "?")
+                .setPositiveButton("Delete", (d, w) -> {
+                    contacts.remove(position);
+                    saveContacts();
+                    refreshList();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

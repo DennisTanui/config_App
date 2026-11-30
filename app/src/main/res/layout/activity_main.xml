@@ -16,12 +16,13 @@
         android:layout_marginTop="60dp"
         android:backgroundTint="#2196F3"
         android:text="SOS"
-        android:textColor="#FF0000"
-        android:textSize="30sp"
-        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="#FFFFFF"
+        android:textSize="50sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-    
+        app:layout_constraintTop_toTopOf="parent" />
+
     <Button
         android:id="@+id/buttonFindServices"
         android:layout_width="0dp"
@@ -32,12 +33,13 @@
         android:drawablePadding="10dp"
         android:drawableTint="#FFFFFF"
         android:gravity="center"
-        android:text="Find Services"
+        android:text="Services"
         android:textColor="#FFFFFF"
-        android:textSize="24sp"
-        app:layout_constraintTop_toBottomOf="@id/buttonSOS"
+        android:textSize="45sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/buttonSOS" />
 
     <Button
         android:id="@+id/buttonLocation"
@@ -48,24 +50,26 @@
         android:backgroundTint="#9C27B0"
         android:text="Location"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/buttonFindServices"
+        android:textSize="30sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toStartOf="@id/buttonContact"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/buttonContact" />
+        app:layout_constraintTop_toBottomOf="@id/buttonFindServices" />
 
     <Button
         android:id="@+id/buttonContact"
         android:layout_width="0dp"
         android:layout_height="75dp"
-        android:layout_marginTop="35dp"
         android:layout_marginStart="8dp"
+        android:layout_marginTop="35dp"
         android:backgroundTint="#FF9800"
         android:text="Contact"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/buttonFindServices"
+        android:textSize="30sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/buttonLocation"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/buttonFindServices" />
 
     <Button
         android:id="@+id/buttonTasks"
@@ -76,23 +80,25 @@
         android:backgroundTint="#009688"
         android:text="Tasks"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/buttonLocation"
+        android:textSize="30sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toStartOf="@id/buttonSettings"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/buttonSettings" />
+        app:layout_constraintTop_toBottomOf="@id/buttonLocation" />
 
     <Button
         android:id="@+id/buttonSettings"
         android:layout_width="0dp"
         android:layout_height="75dp"
-        android:layout_marginTop="20dp"
         android:layout_marginStart="8dp"
+        android:layout_marginTop="20dp"
         android:backgroundTint="#607D8B"
         android:text="Settings"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/buttonContact"
+        android:textSize="30sp"
+        app:cornerRadius="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/buttonTasks"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/buttonContact" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

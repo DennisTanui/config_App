@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="cg_background">#F7F9FC</color>
+    <color name="cg_primary">#0B4F9C</color>
+    <color name="cg_on_primary">#FFFFFF</color>
+    <color name="cg_text">#0D1B2A</color>
+    <color name="cg_text_secondary">#33415C</color>
+    <color name="cg_emergency">#B3261E</color>
+    <color name="sos_red">#FF0000</color>
+
 </resources>

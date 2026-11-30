@@ -78,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void addTask(String name) {
-        if (!taskItems.contains(name)) {          // avoid duplicates
+        if (!taskItems.contains(name)) {
             taskItems.add(name);
             taskAdapter.notifyItemInserted(taskItems.size() - 1);
             updateEmptyText(rvTask.getVisibility() == View.VISIBLE);
